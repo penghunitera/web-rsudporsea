@@ -117,7 +117,8 @@ $numStatTotal = $this->db->count_all_results(TBL__LOGS);
             <div class="col-lg-3 col-md-3 col-12">
               <!-- Start Logo -->
               <div class="logo">
-                <a href="<?=site_url()?>"><img src="<?=MY_IMAGEURL.'logo-header.png'?>" alt="#"></a>
+<!--                <a href="--><?//=site_url()?><!--"><img src="--><?//=MY_IMAGEURL.'logo-header.png'?><!--" alt="#"></a>-->
+                  <a href="<?=site_url()?>"><img src="<?=MY_IMAGEURL.'rsud.png'?>" alt="#"></a>
               </div>
               <!-- End Logo -->
               <!-- Mobile Nav -->
@@ -181,7 +182,7 @@ $numStatTotal = $this->db->count_all_results(TBL__LOGS);
               <h2 class="mb-3"><?=$this->setting_web_name?><br /><?=GetSetting('SETTING_ORG_REGION')?></h2>
               <div class="row mb-3">
                 <div class="col-sm-12">
-                  <img src="<?=MY_IMAGEURL.'logo.png'?>" class="pr-2" style="height: 60px" />&nbsp;
+                  <img src="<?=MY_IMAGEURL.'logo_toba.png'?>" class="pr-2" style="height: 60px" />&nbsp;
                   <img src="<?=MY_IMAGEURL.'img-berakhlak.png'?>" class="pr-2" style="height: 40px" />&nbsp;
                   <img src="<?=MY_IMAGEURL.'img-bangga-melayani-bangsa.png'?>" class="pr-2" style="height: 40px" />
                 </div>
@@ -209,8 +210,8 @@ $numStatTotal = $this->db->count_all_results(TBL__LOGS);
                 <div class="col-lg-12 col-md-12 col-12">
                   <ul>
                     <li><a href="https://www.kemkes.go.id/" target="_blank"><i class="fa fa-caret-right" aria-hidden="true"></i>Kementerian Kesehatan RI</a></li>
-                    <li><a href="https://tebingtinggikota.go.id/" target="_blank"><i class="fa fa-caret-right" aria-hidden="true"></i>Pemerintah Kota Tebing Tinggi</a></li>
-                    <li><a href="https://rsudkumpulanpane.tebingtinggikota.go.id/" target="_blank"><i class="fa fa-caret-right" aria-hidden="true"></i>RSUD Kumpulan Pane</a></li>
+                    <li><a href="https://tobakab.go.id/" target="_blank"><i class="fa fa-caret-right" aria-hidden="true"></i>Pemerintah Kabupaten Toba</a></li>
+                    <li><a href="https://rsudporsea.tobakab.go.id/" target="_blank"><i class="fa fa-caret-right" aria-hidden="true"></i>RSUD Porsea</a></li>
                   </ul>
                 </div>
               </div>

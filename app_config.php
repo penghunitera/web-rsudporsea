@@ -7,7 +7,7 @@ define('MY_DBHOST', 'localhost');
 define('MY_DBHOST2', 'localhost');
 define('MY_DBUSER', 'root');
 define('MY_DBUSER2', 'root');
-define('MY_DBPASS', '');
+define('MY_DBPASS', '1234abcD@');
 define('MY_DBPASS2', '');
 define('MY_DBNAME', 'tt_dinkes');
 define('MY_DBNAME2', 'tt_dinkes');
