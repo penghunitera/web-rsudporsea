@@ -6,48 +6,69 @@ $rprofile2 = $this->db->where(COL_CONTENTID, 'TxtPopup2')->get(TBL__HOMEPAGE)->r
 $rprofile3 = $this->db->where(COL_CONTENTID, 'TxtPopup3')->get(TBL__HOMEPAGE)->result_array();
 $rslider = $this->db->where(COL_CONTENTID, 'Carousel')->get(TBL__HOMEPAGE)->result_array();
 $rnum = $this->db->where(COL_CONTENTID, 'NumProfile')->get(TBL__HOMEPAGE)->result_array();
+$rcarousel = $this->db->where(COL_CONTENTID, 'Carousel')->where('ContentDesc2 is not null')->get(TBL__HOMEPAGE)->result_array();
 ?>
 <section class="slider">
   <div class="hero-slider">
-    <!-- Start Single Slider -->
-
-    <!-- End Single Slider -->
-    <!-- Start Single Slider -->
-    <div class="single-slider" style="background-image:url('<?=base_url()?>assets/themes/mediplus-lite/img/slider.png')">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-7">
-            <div class="text">
-              <h1>SELAMAT <span>DATANG</span></h1>
-              <p style="font-size: 18pt !important; line-height: 1.5 !important">di Website Resmi <br /><strong>DINAS <span style="color: #3D8361 !important">KESEHATAN</span> <?=GetSetting('SETTING_ORG_REGION')?></strong></p>
-              <div class="button">
-                <!--<a href="#" class="btn">Profil</a>-->
-                <a href="#contact-us" class="btn primary">Hubungi Kami</a>
+    <?php
+    if(!empty($rcarousel)) {
+      foreach($rcarousel as $car) {
+        ?>
+        <div class="single-slider" style="background-image:url('<?=MY_UPLOADURL.$car[COL_CONTENTDESC2]?>')">
+          <div class="container">
+            <div class="row">
+              <div class="col-lg-7">
+                <div class="text">
+                  <h1>SELAMAT <span>DATANG</span></h1>
+                  <p style="font-size: 18pt !important; line-height: 1.5 !important">di Website Resmi <br /><strong>DINAS <span style="color: #3D8361 !important">KESEHATAN</span> <?=GetSetting('SETTING_ORG_REGION')?></strong></p>
+                  <div class="button">
+                    <!--<a href="#" class="btn">Profil</a>-->
+                    <a href="#contact-us" class="btn primary">Hubungi Kami</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <?php
+      }
+    } else {
+      ?>
+      <div class="single-slider" style="background-image:url('<?=base_url()?>assets/themes/mediplus-lite/img/slider.png')">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-7">
+              <div class="text">
+                <h1>SELAMAT <span>DATANG</span></h1>
+                <p style="font-size: 18pt !important; line-height: 1.5 !important">di Website Resmi <br /><strong>DINAS <span style="color: #3D8361 !important">KESEHATAN</span> <?=GetSetting('SETTING_ORG_REGION')?></strong></p>
+                <div class="button">
+                  <!--<a href="#" class="btn">Profil</a>-->
+                  <a href="#contact-us" class="btn primary">Hubungi Kami</a>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-    <!-- Start End Slider -->
-    <!-- Start Single Slider -->
-    <div class="single-slider" style="background-image:url('<?=base_url()?>assets/themes/mediplus-lite/img/slider2.png')">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-7">
-            <div class="text">
-              <h1>SELAMAT <span>DATANG</span></h1>
-              <p style="font-size: 18pt !important; line-height: 1.5 !important">di Website Resmi <br /><strong>DINAS <span style="color: #3D8361 !important">KESEHATAN</span> <?=GetSetting('SETTING_ORG_REGION')?></strong></p>
-              <div class="button">
-                <!--<a href="#" class="btn">Profil</a>-->
-                <a href="#contact-us" class="btn primary">Hubungi Kami</a>
+      <div class="single-slider" style="background-image:url('<?=base_url()?>assets/themes/mediplus-lite/img/slider2.png')">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-7">
+              <div class="text">
+                <h1>SELAMAT <span>DATANG</span></h1>
+                <p style="font-size: 18pt !important; line-height: 1.5 !important">di Website Resmi <br /><strong>DINAS <span style="color: #3D8361 !important">KESEHATAN</span> <?=GetSetting('SETTING_ORG_REGION')?></strong></p>
+                <div class="button">
+                  <!--<a href="#" class="btn">Profil</a>-->
+                  <a href="#contact-us" class="btn primary">Hubungi Kami</a>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-    <!-- End Single Slider -->
+      <?php
+    }
+    ?>
   </div>
 </section>
 <section class="schedule">
