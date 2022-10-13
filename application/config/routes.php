@@ -56,38 +56,8 @@ $route['translate_uri_dashes'] = TRUE;
 $route['user/(:any)'] = 'site/user/$1';
 $route['user/(:any)/(:any)'] = 'site/user/$1/$2';
 
-$route['setting/(:any)'] = 'site/setting/$1';
-$route['setting/(:any)/(:any)'] = 'site/setting/$1/$2';
-
-$route['ajax/(:any)'] = 'sakip/ajax/$1';
-$route['ajax/(:any)/(:any)'] = 'sakip/ajax/$1/$2';
-
-$route['dpa/(:any)'] = 'sakip/dpa/$1';
-$route['dpa/(:any)/(:any)'] = 'sakip/dpa/$1/$2';
-
-$route['mbid/(:any)'] = 'sakip/mbid/$1';
-$route['mbid/(:any)/(:any)'] = 'sakip/mbid/$1/$2';
-
-$route['mopd/(:any)'] = 'sakip/mopd/$1';
-$route['mopd/(:any)/(:any)'] = 'sakip/mopd/$1/$2';
-$route['mopd/(:any)/(:any)/(:any)'] = 'sakip/mopd/$1/$2/$3';
-$route['mopd/(:any)/(:any)/(:any)/(:any)'] = 'sakip/mopd/$1/$2/$3/$4';
-
-$route['mpemda/(:any)'] = 'sakip/mpemda/$1';
-$route['mpemda/(:any)/(:any)'] = 'sakip/mpemda/$1/$2';
-$route['mpemda/(:any)/(:any)/(:any)/(:any)/(:any)/(:any)/(:any)/(:any)/(:any)'] = 'sakip/mpemda/$1/$2/$3/$4/$5/$6/$7/$8/$9';
-
-$route['msubbid/(:any)'] = 'sakip/msubbid/$1';
-$route['msubbid/(:any)/(:any)'] = 'sakip/msubbid/$1/$2';
-
-$route['rencana-aksi/(:any)'] = 'sakip/rencana-aksi/$1';
-$route['rencana-aksi/(:any)/(:any)'] = 'sakip/rencana-aksi/$1/$2';
-
-$route['perubahan-rencana-aksi/(:any)'] = 'sakip/perubahan-rencana-aksi/$1';
-$route['perubahan-rencana-aksi/(:any)/(:any)'] = 'sakip/perubahan-rencana-aksi/$1/$2';
-
-$route['report/(:any)'] = 'sakip/report/$1';
-$route['report/(:any)/(:any)'] = 'sakip/report/$1/$2';
-
 $route['home/(:any)'] = 'site/home/$1';
 $route['home/(:any)/(:any)'] = 'site/home/$1/$2';
+
+$route['login'] = 'site/user/login';
+$route['login/(:any)/(:any)'] = 'site/user/login/$1/$2';

@@ -46,14 +46,17 @@ class Setting extends MY_Controller
 
       $filename = '';
       if(!empty($_FILES) && !empty($_FILES['ContentDesc2'])){
-        $this->upload->do_upload('ContentDesc2');
+        if(!$this->upload->do_upload('ContentDesc2')) {
+          show_error($this->upload->display_errors());
+          exit();
+        }
         $file = $this->upload->data();
         $filename = $file['file_name'];
       }
       $rec = array(
-        COL_CONTENTDESC1=>$_POST[COL_CONTENTDESC1],
-        COL_CONTENTDESC3=>$_POST[COL_CONTENTDESC3],
-        COL_CONTENTDESC4=>$_POST[COL_CONTENTDESC4]
+        COL_CONTENTDESC1=>isset($_POST[COL_CONTENTDESC1])?$_POST[COL_CONTENTDESC1]:null,
+        COL_CONTENTDESC3=>isset($_POST[COL_CONTENTDESC3])?$_POST[COL_CONTENTDESC3]:null,
+        COL_CONTENTDESC4=>isset($_POST[COL_CONTENTDESC4])?$_POST[COL_CONTENTDESC4]:null
       );
       if(!empty($filename)) {
         $rec[COL_CONTENTDESC2] = $filename;

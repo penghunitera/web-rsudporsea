@@ -42,8 +42,15 @@ $rnum = $this->db->where(COL_CONTENTID, 'NumProfile')->get(TBL__HOMEPAGE)->resul
                         <input name="ContentDesc2" class="custom-file-input" type="file" accept="image/*" />
                         <label class="custom-file-label" for="file">PILIH FILE</label>
                       </div>
+                      <?php
+                      if(!empty($r[COL_CONTENTDESC2]) && file_exists(MY_UPLOADPATH.$r[COL_CONTENTDESC2])) {
+                        ?>
+                        <p class="mt-2 mb-0 font-italic text-sm"><a href="<?=MY_UPLOADURL.$r[COL_CONTENTDESC2]?>" target="_blank"><i class="far fa-link"></i>&nbsp;LIHAT GAMBAR</a></p>
+                        <?php
+                      }
+                      ?>
                     </div>
-                    <div class="col-sm-4">
+                    <div class="col-sm-6">
                       <button type="submit" class="btn btn-success">SIMPAN&nbsp;<i class="far fa-arrow-circle-right"></i></button>
                     </div>
                   </div>
