@@ -2,7 +2,7 @@
 $dbpconnect = TRUE;
 
 //MY_CONSTANT
-define('MY_BASEURL', 'http://localhost/tt-dinkes/');
+define('MY_BASEURL', 'http://localhost/web-dinkes-tt/');
 define('MY_DBHOST', 'localhost');
 define('MY_DBHOST2', 'localhost');
 define('MY_DBUSER', 'root');

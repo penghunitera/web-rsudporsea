@@ -75,10 +75,10 @@ $query_builder = TRUE;
 
 $db['default'] = array(
 	'dsn'	=> '',
-	'hostname' => MY_DBHOST,
-	'username' => MY_DBUSER,
-	'password' => MY_DBPASS,
-	'database' => MY_DBNAME,
+	'hostname' => '127.0.0.1',
+	'username' => 'root',
+	'password' => '1234abcD@',
+	'database' => 'tt_dinkes',
 	'dbdriver' => 'mysqli',
 	'dbprefix' => '',
 	'pconnect' => MY_DBPCONNECT,
