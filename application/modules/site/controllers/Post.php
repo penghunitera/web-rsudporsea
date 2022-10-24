@@ -352,7 +352,7 @@ class Post extends MY_Controller {
 
   function delete(){
       if(!IsLogin() || GetLoggedUser()[COL_ROLEID] != ROLEADMIN) {
-          redirect('site/user/dashboard');
+          //redirect('site/user/dashboard');
       }
       $data = $this->input->post('cekbox');
       $deleted = 0;
