@@ -174,7 +174,7 @@ $(document).ready(function() {
       "aaData": <?=json_encode($arrData)?>,
       //"scrollY" : '40vh',
       //"scrollX": "120%",
-      "iDisplayLength": 50,
+      "iDisplayLength": 10,
       //"aLengthMenu": [[100, 1000, 5000, -1], [100, 1000, 5000, "Semua"]],
       "dom":"R<'row'<'col-sm-12'f>><'row'<'col-sm-12'tr>><'row'<'col-sm-12'p>>",
       "order": [[ 0, "desc" ]],
