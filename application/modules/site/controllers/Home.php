@@ -111,7 +111,7 @@ class Home extends MY_Controller {
     ->order_by(TBL__POSTS.".".COL_CREATEDON, 'desc')
     ->get_compiled_select(TBL__POSTS, TRUE);
 
-    $data['res'] = $rpost = $this->db->query($q." LIMIT 9 OFFSET $start")->result_array();
+    $data['res'] = $rpost = $this->db->query($q.(!empty($start)?" LIMIT 9 OFFSET $start":""))->result_array();
     $data['count'] = $this->db->query($q)->num_rows();
     $data['start'] = $start;
 
