@@ -20,7 +20,7 @@ $rcarousel = $this->db->where(COL_CONTENTID, 'Carousel')->where('ContentDesc2 is
               <div class="col-lg-7">
                 <div class="text">
                   <h1>SELAMAT <span>DATANG</span></h1>
-                  <p style="font-size: 18pt !important; line-height: 1.5 !important">di Website Resmi <br /><strong>DINAS <span style="color: #3D8361 !important">KESEHATAN</span> <?=GetSetting('SETTING_ORG_REGION')?></strong></p>
+                  <p style="font-size: 18pt !important; line-height: 1.5 !important">di Website Resmi <br /><strong>RSUD <span style="color: #3D8361 !important">PORSEA</span> <?=GetSetting('SETTING_ORG_REGION')?></strong></p>
                   <div class="button">
                     <!--<a href="#" class="btn">Profil</a>-->
                     <a href="#contact-us" class="btn primary">Hubungi Kami</a>
@@ -40,7 +40,7 @@ $rcarousel = $this->db->where(COL_CONTENTID, 'Carousel')->where('ContentDesc2 is
             <div class="col-lg-7">
               <div class="text">
                 <h1>SELAMAT <span>DATANG</span></h1>
-                <p style="font-size: 18pt !important; line-height: 1.5 !important">di Website Resmi <br /><strong>DINAS <span style="color: #3D8361 !important">KESEHATAN</span> <?=GetSetting('SETTING_ORG_REGION')?></strong></p>
+                <p style="font-size: 18pt !important; line-height: 1.5 !important">di Website Resmi <br /><strong>RSUD <span style="color: #3D8361 !important">PORSEA</span> <?=GetSetting('SETTING_ORG_REGION')?></strong></p>
                 <div class="button">
                   <!--<a href="#" class="btn">Profil</a>-->
                   <a href="#contact-us" class="btn primary">Hubungi Kami</a>
@@ -56,7 +56,7 @@ $rcarousel = $this->db->where(COL_CONTENTID, 'Carousel')->where('ContentDesc2 is
             <div class="col-lg-7">
               <div class="text">
                 <h1>SELAMAT <span>DATANG</span></h1>
-                <p style="font-size: 18pt !important; line-height: 1.5 !important">di Website Resmi <br /><strong>DINAS <span style="color: #3D8361 !important">KESEHATAN</span> <?=GetSetting('SETTING_ORG_REGION')?></strong></p>
+                <p style="font-size: 18pt !important; line-height: 1.5 !important">di Website Resmi <br /><strong>RSUD <span style="color: #3D8361 !important">PORSEA</span> <?=GetSetting('SETTING_ORG_REGION')?></strong></p>
                 <div class="button">
                   <!--<a href="#" class="btn">Profil</a>-->
                   <a href="#contact-us" class="btn primary">Hubungi Kami</a>
