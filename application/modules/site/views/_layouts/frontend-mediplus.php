@@ -142,7 +142,7 @@ $numStatTotal = $this->db->count_all_results(TBL__LOGS);
                     <li><a href="<?=site_url('site/home/post/1')?>">BERITA </a></li>
                     <!--<li><a href="<?=site_url('site/home/post/2')?>">INFOGRAFIS </a></li>-->
                     <li><a href="<?=site_url('site/home/post/3')?>">DOKUMEN </a></li>
-                    <li><a href="<?=site_url('site/home/unit')?>">UPTD </a></li>
+<!--                    <li><a href="--><?//=site_url('site/home/unit')?><!--">UPTD </a></li>-->
                     <!--<li><a href="#">KONTAK </a></li>-->
                     <!--<li><a href="#">Pages <i class="icofont-rounded-down"></i></a>
                       <ul class="dropdown">
