@@ -121,29 +121,7 @@ $rcarousel = $this->db->where(COL_CONTENTID, 'Carousel')->where('ContentDesc2 is
             </div>
           </div>
         </div>
-        <div class="col-12 col-sm-12 col-md-4" style="display: flex !important; align-items: stretch !important">
-          <!-- single-schedule -->
-          <div class="single-schedule" style="display: flex; flex-direction: column;; width: 100%">
-            <div class="inner" style="height: 100%">
-              <div class="icon">
-                <i class="far fa-globe"></i>
-              </div>
-              <div class="single-content">
-                <!--<span>Donec luctus</span>-->
-                <h4>UPTD</h4>
-                <ul class="time-sidual">
-                  <?php
-                  foreach($rprofile3 as $r) {
-                    ?>
-                    <li class="day"><a href="" data-toggle="modal" data-target="#modal-profile-<?=$r[COL_UNIQ]?>" style="margin-top: 0 !important"><?=$r[COL_CONTENTTITLE]?></a></li>
-                    <?php
-                  }
-                  ?>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
+        
       </div>
     </div>
   </div>
@@ -242,14 +220,15 @@ if(!empty($berita)) {
           $n++;
           $strippedcontent = strip_tags($b[COL_POSTCONTENT]);
           $img = $this->db->where(COL_ISTHUMBNAIL,1)->where(COL_POSTID, $b[COL_POSTID])->get(TBL__POSTIMAGES)->row_array();
-          ?>
+		//var_dump($img);die;
+	?>
           <div class="col-lg-4 col-md-6 col-12" style="padding-top: 20px!important">
             <div class="single-news">
               <div class="news-head">
                 <div style="
                 height: 250px;
                 width: 100%;
-                background-image: url('<?=!empty($img)?MY_UPLOADURL.$img[COL_IMGPATH]:MY_IMAGEURL.'no-image.png'?>');
+                background-image: url('<?=!empty($img)?MY_UPLOADURL.$img[COL_IMGPATH]:MY_IMAGEURL.'no-images.png'?>');
                 background-size: cover;
                 background-repeat: no-repeat;
                 background-position: center;
