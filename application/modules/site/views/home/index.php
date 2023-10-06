@@ -242,14 +242,15 @@ if(!empty($berita)) {
           $n++;
           $strippedcontent = strip_tags($b[COL_POSTCONTENT]);
           $img = $this->db->where(COL_ISTHUMBNAIL,1)->where(COL_POSTID, $b[COL_POSTID])->get(TBL__POSTIMAGES)->row_array();
-          ?>
+		//var_dump($img);die;
+	?>
           <div class="col-lg-4 col-md-6 col-12" style="padding-top: 20px!important">
             <div class="single-news">
               <div class="news-head">
                 <div style="
                 height: 250px;
                 width: 100%;
-                background-image: url('<?=!empty($img)?MY_UPLOADURL.$img[COL_IMGPATH]:MY_IMAGEURL.'no-image.png'?>');
+                background-image: url('<?=!empty($img)?MY_UPLOADURL.$img[COL_IMGPATH]:MY_IMAGEURL.'no-images.png'?>');
                 background-size: cover;
                 background-repeat: no-repeat;
                 background-position: center;
