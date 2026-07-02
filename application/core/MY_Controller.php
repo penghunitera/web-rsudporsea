@@ -39,12 +39,26 @@ class MY_Controller extends CI_Controller{
         $this->setting_web_version = GetSetting(SETTING_WEB_VERSION);
         $this->setting_web_preloader = GetSetting(SETTING_WEB_PRELOADER);
 
-        if (!$this->input->is_ajax_request()) {
-          $res = $this->db->insert(TBL__LOGS, array(
+        if ($this->should_log_visit()) {
+          $clientinfo = (!empty($_SERVER['REMOTE_ADDR'])?$_SERVER['REMOTE_ADDR']:'').(!empty($_SERVER['HTTP_USER_AGENT'])?' '.$_SERVER['HTTP_USER_AGENT']:'');
+          $this->db->insert(TBL__LOGS, array(
             COL_TIMESTAMP=>date('Y-m-d H:i:s'),
             COL_URL=>current_url(),
-            COL_CLIENTINFO=>(!empty($_SERVER['REMOTE_ADDR'])?$_SERVER['REMOTE_ADDR']:'').(!empty($_SERVER['HTTP_USER_AGENT'])?' '.$_SERVER['HTTP_USER_AGENT']:'')
+            COL_CLIENTINFO=>substr($clientinfo, 0, 500)
           ));
         }
+    }
+
+    private function should_log_visit() {
+        if ($this->input->is_ajax_request()) {
+            return false;
+        }
+
+        if (isset($this->session) && $this->session->userdata('logged_in')) {
+            return false;
+        }
+
+        $class = strtolower($this->router->class);
+        return $class === 'home';
     }
 }

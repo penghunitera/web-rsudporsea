@@ -162,6 +162,32 @@ function SetSetting($settingname, $settingvalue) {
     }
 
 }
+function GetVisitorStats() {
+    if(isset($GLOBALS['_app_visitor_stats_cache']) && is_array($GLOBALS['_app_visitor_stats_cache'])) {
+        return $GLOBALS['_app_visitor_stats_cache'];
+    }
+
+    $CI =& get_instance();
+    $todayStart = date('Y-m-d 00:00:00');
+    $tomorrowStart = date('Y-m-d 00:00:00', strtotime('+1 day'));
+    $monthStart = date('Y-m-01 00:00:00');
+    $nextMonthStart = date('Y-m-01 00:00:00', strtotime('first day of next month'));
+
+    $stats = array(
+        'today' => (int)$CI->db
+            ->where(COL_TIMESTAMP.' >=', $todayStart)
+            ->where(COL_TIMESTAMP.' <', $tomorrowStart)
+            ->count_all_results(TBL__LOGS),
+        'monthly' => (int)$CI->db
+            ->where(COL_TIMESTAMP.' >=', $monthStart)
+            ->where(COL_TIMESTAMP.' <', $nextMonthStart)
+            ->count_all_results(TBL__LOGS),
+        'total' => (int)$CI->db->count_all_results(TBL__LOGS)
+    );
+
+    $GLOBALS['_app_visitor_stats_cache'] = $stats;
+    return $stats;
+}
 function IsNotificationActive($id){
     $CI =& get_instance();
     $CI->load->database();

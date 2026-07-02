@@ -1,7 +1,8 @@
 <?php
-$numStatToday = $this->db->where('DATE_FORMAT(Timestamp, "%Y-%m-%d")=', date('Y-m-d'))->count_all_results(TBL__LOGS);
-$numStatMonthly = $this->db->where('DATE_FORMAT(Timestamp, "%Y-%m")=', date('Y-m'))->count_all_results(TBL__LOGS);
-$numStatTotal = $this->db->count_all_results(TBL__LOGS);
+$visitorStats = GetVisitorStats();
+$numStatToday = $visitorStats['today'];
+$numStatMonthly = $visitorStats['monthly'];
+$numStatTotal = $visitorStats['total'];
 ?>
 <!doctype html>
 <html class="no-js" lang="zxx">

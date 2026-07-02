@@ -130,19 +130,26 @@ scratch. This page gets rid of all links and provides the needed markup only.
           padding-right: 75px;
         }
     </style>
-    <script>
-        function startTime() {
-          /*$.get('<?=site_url('site/ajax/now')?>', function(data) {
-            var res = JSON.parse(data);
-            $('#datetime').html(res.Day.toUpperCase()+', '+res.Date+' '+res.Month.toUpperCase()+' '+res.Year+' <span class="text-danger">'+res.Hour+':'+res.Minute+':'+res.Second+'</span>');
-          });*/
-          var today = new Date();
-          $('#datetime').html(moment(today).format('DD')+' '+moment(today).format('MMMM').toUpperCase().substr(0, 3)+' '+moment(today).format('Y')+' <span class="text-white">'+moment(today).format('hh')+':'+moment(today).format('mm')+':'+moment(today).format('ss')+'</span>');
-          var t = setTimeout(startTime, 1000);
-        }
+	    <script>
+	        function twoDigit(value) {
+	          return value < 10 ? '0' + value : value;
+	        }
+	        function startTime() {
+	          /*$.get('<?=site_url('site/ajax/now')?>', function(data) {
+	            var res = JSON.parse(data);
+	            $('#datetime').html(res.Day.toUpperCase()+', '+res.Date+' '+res.Month.toUpperCase()+' '+res.Year+' <span class="text-danger">'+res.Hour+':'+res.Minute+':'+res.Second+'</span>');
+	          });*/
+	          var today = new Date();
+	          var months = ['JAN','FEB','MAR','APR','MEI','JUN','JUL','AGU','SEP','OKT','NOV','DES'];
+	          $('#datetime').html(twoDigit(today.getDate())+' '+months[today.getMonth()]+' '+today.getFullYear()+' <span class="text-white">'+twoDigit(today.getHours())+':'+twoDigit(today.getMinutes())+':'+twoDigit(today.getSeconds())+'</span>');
+	          var t = setTimeout(startTime, 1000);
+	        }
         $(document).ready(function() {
-          startTime();
-          $(".se-pre-con").fadeOut("slow");
+          try {
+            startTime();
+          } finally {
+            $(".se-pre-con").fadeOut("slow");
+          }
         });
     </script>
 </head>
@@ -486,8 +493,9 @@ scratch. This page gets rid of all links and provides the needed markup only.
     <script src="<?=base_url()?>assets/themes/adminlte-new/plugins/bs-custom-file-input/bs-custom-file-input.min.js"></script>
     <?php } ?>
 
-    <script>
-        Date.prototype.setISO8601 = function (string) {
+	    <script>
+	        var useMinimalAssets = <?= $use_minimal_assets ? 'true' : 'false' ?>;
+	        Date.prototype.setISO8601 = function (string) {
             var regexp = "([0-9]{4})(-([0-9]{2})(-([0-9]{2})" +
                 "(T([0-9]{2}):([0-9]{2})(:([0-9]{2})(\.([0-9]+))?)?" +
                 "(Z|(([-+])([0-9]{2}):([0-9]{2})))?)?)?)?";
@@ -571,9 +579,13 @@ scratch. This page gets rid of all links and provides the needed markup only.
         }
 
         $(document).ready(function(){
-            $('[data-mask]').inputmask();
-            $('.ui').button();
-            $('a[href="<?=current_url()?>"]').addClass('active');
+	            if($.fn.inputmask) {
+	                $('[data-mask]').inputmask();
+	            }
+	            if($.fn.button) {
+	                $('.ui').button();
+	            }
+	            $('a[href="<?=current_url()?>"]').addClass('active');
             $('.dropdown-menu textarea,.dropdown-menu input, .dropdown-menu label').click(function(e) {
                 e.stopPropagation();
             });
@@ -584,12 +596,14 @@ scratch. This page gets rid of all links and provides the needed markup only.
                     return false;
                 }
             });
-            $(document).on('blur','.uang',function(){
-                $(this).val(desimal($(this).val(),0));
-            }).on('focus','.uang',function(){
-                $(this).val(toNum($(this).val()));
-            });
-            $(".uang").trigger("blur");
+	            if(typeof desimal === 'function' && typeof toNum === 'function') {
+	                $(document).on('blur','.uang',function(){
+	                    $(this).val(desimal($(this).val(),0));
+	                }).on('focus','.uang',function(){
+	                    $(this).val(toNum($(this).val()));
+	                });
+	                $(".uang").trigger("blur");
+	            }
 
             var confirmDialog = $("#confirmDialog");
             var alertDialog = $("#alertDialog");
@@ -694,20 +708,26 @@ scratch. This page gets rid of all links and provides the needed markup only.
             //$('li.treeview.active').find('ul').eq(0).show();
             //$('li.treeview.active').find('.fa-angle-left').removeClass('fa-angle-left').addClass('fa-angle-down');
 
-            $(".editor").wysihtml5();
-            $("select").not('.no-select2, .custom-select').select2({ width: 'resolve', theme: 'bootstrap4' });
-            //$("select").selectpicker();
-            $('.datepicker').daterangepicker({
-              singleDatePicker: true,
-              showDropdowns: true,
-              maxYear: parseInt(moment().add(10, 'year').format('YYYY'),10),
-              locale: {
-                  format: 'Y-MM-DD'
-              }
-            });
-            $('.datepicker').on('show.daterangepicker', function(ev, picker) {
-              console.log("calendar is here");
-            });
+	            if($.fn.wysihtml5) {
+	                $(".editor").wysihtml5();
+	            }
+	            if($.fn.select2) {
+	                $("select").not('.no-select2, .custom-select').select2({ width: 'resolve', theme: 'bootstrap4' });
+	            }
+	            //$("select").selectpicker();
+	            if($.fn.daterangepicker && typeof moment !== 'undefined') {
+	                $('.datepicker').daterangepicker({
+	                  singleDatePicker: true,
+	                  showDropdowns: true,
+	                  maxYear: parseInt(moment().add(10, 'year').format('YYYY'),10),
+	                  locale: {
+	                      format: 'Y-MM-DD'
+	                  }
+	                });
+	                $('.datepicker').on('show.daterangepicker', function(ev, picker) {
+	                  console.log("calendar is here");
+	                });
+	            }
 
             /*$(".alert").fadeTo(2000, 500).slideUp(500, function(){
                 $(".alert").slideUp(500);
@@ -720,18 +740,24 @@ scratch. This page gets rid of all links and provides the needed markup only.
                 checkboxClass: 'icheckbox_minimal-blue',
                 radioClass: 'iradio_minimal-blue'
             });*/
-            $('input[type="checkbox"].minimal, input[type="radio"].minimal').iCheck({
-                checkboxClass: 'icheckbox_minimal-blue',
-                radioClass: 'iradio_minimal-blue'
-            });
+	            if($.fn.iCheck) {
+	                $('input[type="checkbox"].minimal, input[type="radio"].minimal').iCheck({
+	                    checkboxClass: 'icheckbox_minimal-blue',
+	                    radioClass: 'iradio_minimal-blue'
+	                });
+	            }
 
-            $('.colorpick').colorpicker();
-            $('.colorpick').on('colorpickerChange', function(event) {
-                $('.colorpick .fa-square').css('color', event.color.toString());
-            });
+	            if($.fn.colorpicker) {
+	                $('.colorpick').colorpicker();
+	                $('.colorpick').on('colorpickerChange', function(event) {
+	                    $('.colorpick .fa-square').css('color', event.color.toString());
+	                });
+	            }
 
-            $(".money").number(true, 2, '.', ',');
-            $(".uang").number(true, 0, '.', ',');
+	            if($.fn.number) {
+	                $(".money").number(true, 2, '.', ',');
+	                $(".uang").number(true, 0, '.', ',');
+	            }
 
             /*$.ajaxSetup({
                 beforeSend: function(xhr) {
