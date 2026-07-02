@@ -18,6 +18,7 @@ class MY_Controller extends CI_Controller{
     public $setting_web_skin_class;
     public $setting_web_preloader;
     public $setting_web_version;
+    public $backend_minimal_assets = false;
 
     function __construct(){
         parent::__construct();

@@ -56,6 +56,17 @@ $numStatTotal = $this->db->count_all_results(TBL__LOGS);
   .btn {
     color: #fff !important;
   }
+  @media (min-width: 992px) {
+    .header .nav li {
+      margin-right: 8px;
+    }
+    .header .nav li a {
+      font-size: 13px;
+      padding-left: 7px;
+      padding-right: 7px;
+      white-space: nowrap;
+    }
+  }
   </style>
 </head>
 <body>
@@ -140,8 +151,17 @@ $numStatTotal = $this->db->count_all_results(TBL__LOGS);
                       </ul>
                     </li>-->
                     <li><a href="<?=site_url('site/home/post/1')?>">BERITA </a></li>
+                    <li>
+                      <a href="#">INFORMASI LAYANAN <i class="far fa-chevron-down"></i></a>
+                      <ul class="dropdown" style="border-left: none">
+                        <li><a href="<?=site_url('site/home/post/'.POSTCATEGORY_JENIS_LAYANAN)?>">Jenis Layanan</a></li>
+                        <li><a href="<?=site_url('site/home/post/'.POSTCATEGORY_JADWAL_DOKTER)?>">Jadwal Dokter</a></li>
+                      </ul>
+                    </li>
+                    <li><a href="<?=site_url('site/home/post/'.POSTCATEGORY_EDUKASI_KESEHATAN)?>">EDUKASI KESEHATAN </a></li>
                     <!--<li><a href="<?=site_url('site/home/post/2')?>">INFOGRAFIS </a></li>-->
                     <li><a href="<?=site_url('site/home/post/3')?>">DOKUMEN </a></li>
+                    <li><a href="<?=site_url('site/home/post/'.POSTCATEGORY_PPID)?>">PPID </a></li>
 <!--                    <li><a href="--><?//=site_url('site/home/unit')?><!--">UPTD </a></li>-->
                     <!--<li><a href="#">KONTAK </a></li>-->
                     <!--<li><a href="#">Pages <i class="icofont-rounded-down"></i></a>

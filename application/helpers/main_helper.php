@@ -140,14 +140,26 @@ function GetLastID($tbl, $col) {
 }
 function GetSetting($settingname) {
     $CI =& get_instance();
-    $setting = $CI->db->where(COL_SETTINGNAME, $settingname)->get(TBL__SETTINGS)->row_array();
-    if($setting) return $setting[COL_SETTINGVALUE];
+    if(!isset($GLOBALS['_app_settings_cache']) || !is_array($GLOBALS['_app_settings_cache'])) {
+        $GLOBALS['_app_settings_cache'] = array();
+        $settings = $CI->db->get(TBL__SETTINGS)->result_array();
+        foreach($settings as $setting) {
+            $GLOBALS['_app_settings_cache'][$setting[COL_SETTINGNAME]] = $setting[COL_SETTINGVALUE];
+        }
+    }
+
+    if(array_key_exists($settingname, $GLOBALS['_app_settings_cache'])) {
+        return $GLOBALS['_app_settings_cache'][$settingname];
+    }
     else return "";
 }
 function SetSetting($settingname, $settingvalue) {
     $CI =& get_instance();
     $CI->db->where(COL_SETTINGNAME, $settingname);
     $CI->db->update(TBL__SETTINGS, array(COL_SETTINGVALUE=>$settingvalue));
+    if(isset($GLOBALS['_app_settings_cache']) && is_array($GLOBALS['_app_settings_cache'])) {
+        $GLOBALS['_app_settings_cache'][$settingname] = $settingvalue;
+    }
 
 }
 function IsNotificationActive($id){

@@ -11,24 +11,30 @@ scratch. This page gets rid of all links and provides the needed markup only.
     <meta http-equiv="x-ua-compatible" content="ie=edge">
 
     <title><?=!empty($title) ? $title.' - '.$this->setting_web_name : $this->setting_web_name?></title>
+    <?php $use_minimal_assets = !empty($this->backend_minimal_assets); ?>
 
     <!-- Font Awesome Icons -->
     <!--<link rel="stylesheet" href="<?=base_url()?>assets/themes/adminlte-new/plugins/fontawesome-free/css/all.min.css">-->
     <link rel="stylesheet" href="<?=base_url()?>assets/fonts/css/font-awesome.min.css" />
     <link rel="stylesheet" href="<?=base_url()?>assets/fonts/fontawesome-pro/web/css/all.min.css" />
 
+    <?php if(!$use_minimal_assets) { ?>
     <!-- Ionicons -->
     <link href="<?=base_url()?>assets/fonts/css/ionicons.min.css" rel="stylesheet" type="text/css" />
+    <?php } ?>
     <!-- Theme style -->
     <link rel="stylesheet" href="<?=base_url()?>assets/themes/adminlte-new/dist/css/adminlte.min.css">
 
     <!-- JQUERY -->
     <script src="<?=base_url()?>assets/themes/adminlte-new/plugins/jQuery/jquery-2.2.3.min.js"></script>
+    <?php if(!$use_minimal_assets) { ?>
     <script src="<?=base_url()?>assets/themes/adminlte-new/plugins/modernizr/modernizr.js"></script>
+    <?php } ?>
 
     <!-- Upload file -->
     <!--<link href="<?=base_url()?>assets/css/uploadfile.css" rel="stylesheet" type="text/css" />-->
 
+    <?php if(!$use_minimal_assets) { ?>
     <!-- iCheck for checkboxes and radio inputs -->
     <link rel="stylesheet" href="<?=base_url()?>assets/themes/adminlte-new/plugins/iCheck/all.css">
 
@@ -68,6 +74,7 @@ scratch. This page gets rid of all links and provides the needed markup only.
 
     <!-- WYSIHTML5 -->
     <link rel="stylesheet" href="<?=base_url()?>assets/themes/adminlte-new/plugins/bootstrap-wysihtml5/bootstrap3-wysihtml5.min.css">
+    <?php } ?>
 
     <!-- Toastr -->
     <link rel="stylesheet" href="<?=base_url()?>assets/themes/adminlte-new/plugins/toastr/toastr.min.css">
@@ -124,7 +131,6 @@ scratch. This page gets rid of all links and provides the needed markup only.
         }
     </style>
     <script>
-        // Wait for window load
         function startTime() {
           /*$.get('<?=site_url('site/ajax/now')?>', function(data) {
             var res = JSON.parse(data);
@@ -136,10 +142,7 @@ scratch. This page gets rid of all links and provides the needed markup only.
         }
         $(document).ready(function() {
           startTime();
-        });
-        $(window).load(function() {
-            // Animate loader off screen
-            $(".se-pre-con").fadeOut("slow");
+          $(".se-pre-con").fadeOut("slow");
         });
     </script>
 </head>
@@ -414,6 +417,7 @@ scratch. This page gets rid of all links and provides the needed markup only.
     <!-- AdminLTE App -->
     <script src="<?=base_url()?>assets/themes/adminlte-new/dist/js/adminlte.js"></script>
 
+    <?php if(!$use_minimal_assets) { ?>
     <!-- jQuery Mapael -->
     <script src="<?=base_url()?>assets/themes/adminlte-new/plugins/jquery-mousewheel/jquery.mousewheel.js"></script>
     <script src="<?=base_url()?>assets/themes/adminlte-new/plugins/raphael/raphael.min.js"></script>
@@ -436,13 +440,17 @@ scratch. This page gets rid of all links and provides the needed markup only.
     <script src="<?=base_url()?>assets/js/bootstrap-select.js"></script>
     <!-- Upload file -->
     <!--<script src="<?=base_url()?>assets/js/jquery.uploadfile.min.js"></script>-->
+    <?php } ?>
 
+    <?php if(!$use_minimal_assets) { ?>
     <!-- Block UI -->
     <script type="text/javascript" src="<?=base_url() ?>assets/js/jquery.blockUI.js"></script>
-    <script type="text/javascript" src="<?=base_url()?>assets/js/jquery.validate.min.js"></script>
     <script type="text/javascript" src="<?=base_url()?>assets/js/function.js"></script>
+    <?php } ?>
+    <script type="text/javascript" src="<?=base_url()?>assets/js/jquery.validate.min.js"></script>
     <script type="text/javascript" src="<?=base_url()?>assets/js/jquery.form.js"></script>
 
+    <?php if(!$use_minimal_assets) { ?>
     <!-- Bootstrap WYSIHTML5 -->
     <script src="<?=base_url()?>assets/themes/adminlte-new/plugins/bootstrap-wysihtml5/bootstrap3-wysihtml5.all.min.js"></script>
 
@@ -476,6 +484,7 @@ scratch. This page gets rid of all links and provides the needed markup only.
     <script src="<?=base_url()?>assets/themes/adminlte-new/plugins/inputmask/jquery.inputmask.bundle.js"></script>
 
     <script src="<?=base_url()?>assets/themes/adminlte-new/plugins/bs-custom-file-input/bs-custom-file-input.min.js"></script>
+    <?php } ?>
 
     <script>
         Date.prototype.setISO8601 = function (string) {

@@ -102,6 +102,7 @@ class User extends MY_Controller {
       }
 
       $data['title'] = 'Dashboard';
+      $this->backend_minimal_assets = true;
   		$this->template->load('backend', 'site/user/dashboard', $data);
   }
   function ChangePassword() {
