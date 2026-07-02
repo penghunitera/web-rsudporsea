@@ -13,7 +13,7 @@ $rimg = $this->db
 ->result_array();
 foreach($rimg as $img) {
   if(!empty($img[COL_IMGSHORTCODE])) {
-    $postContent = str_replace($img[COL_IMGSHORTCODE], '<img src="'.MY_UPLOADURL.$img[COL_IMGPATH].'" style="max-width: 100%" /><p style="margin-top: 10px !important; font-size: 10px; font-style:italic; line-height: 1.5 !important">'.$img[COL_IMGDESC].'</p>', $postContent);
+    $postContent = str_replace($img[COL_IMGSHORTCODE], '<img src="'.MY_UPLOADURL.$img[COL_IMGPATH].'" style="max-width: 100%" loading="lazy" decoding="async" /><p style="margin-top: 10px !important; font-size: 10px; font-style:italic; line-height: 1.5 !important">'.$img[COL_IMGDESC].'</p>', $postContent);
   }
 }
 
@@ -43,18 +43,13 @@ $txtShareWA = 'Jangan lewatkan update berita dan informasi terbaru dari '.$this-
                         if(strpos(mime_content_type(MY_UPLOADPATH.$f[COL_IMGPATH]), 'image') !== false) {
                           ?>
                           <div class="col-12 col-sm-6 col-md-6 d-flex align-items-stretch p-2">
-                            <div href="<?=MY_UPLOADURL.$f[COL_IMGPATH]?>"
-                            data-toggle="lightbox"
-                            data-title="<?=$data[COL_POSTTITLE]?>"
-                            data-gallery="gallery"
-                            style="background: url('<?=MY_UPLOADURL.$f[COL_IMGPATH]?>');
-                                    background-size: cover;
-                                    background-repeat: no-repeat;
-                                    background-position: center;
-                                    width: 100%;
-                                    min-height: 300px;
-                                    cursor: pointer;">
-                            </div>
+	                            <a href="<?=MY_UPLOADURL.$f[COL_IMGPATH]?>"
+	                            data-toggle="lightbox"
+	                            data-title="<?=$data[COL_POSTTITLE]?>"
+	                            data-gallery="gallery"
+	                            style="display: block; width: 100%; cursor: pointer;">
+	                              <img class="news-thumb" src="<?=MY_UPLOADURL.$f[COL_IMGPATH]?>" alt="<?=$data[COL_POSTTITLE]?>" loading="lazy" decoding="async" style="min-height: 300px" />
+	                            </a>
                           </div>
                           <?php
                         } else {
@@ -74,18 +69,13 @@ $txtShareWA = 'Jangan lewatkan update berita dan informasi terbaru dari '.$this-
                     ?>
                     <div class="row mb-2">
                       <div class="col-12 text-center">
-                        <div href="<?=MY_UPLOADURL.$rheader[0][COL_IMGPATH]?>"
-                        data-toggle="lightbox"
-                        data-title="<?=$data[COL_POSTTITLE]?>"
-                        data-gallery="gallery"
-                        style="background: url('<?=MY_UPLOADURL.$rheader[0][COL_IMGPATH]?>');
-                                background-size: cover;
-                                background-repeat: no-repeat;
-                                background-position: center;
-                                width: 100%;
-                                min-height: 300px;
-                                cursor: pointer;">
-                        </div>
+	                        <a href="<?=MY_UPLOADURL.$rheader[0][COL_IMGPATH]?>"
+	                        data-toggle="lightbox"
+	                        data-title="<?=$data[COL_POSTTITLE]?>"
+	                        data-gallery="gallery"
+	                        style="display: block; width: 100%; cursor: pointer;">
+	                          <img class="news-thumb" src="<?=MY_UPLOADURL.$rheader[0][COL_IMGPATH]?>" alt="<?=$data[COL_POSTTITLE]?>" loading="eager" fetchpriority="high" decoding="async" style="min-height: 300px" />
+	                        </a>
                       </div>
                     </div>
                     <?php
@@ -158,16 +148,7 @@ $txtShareWA = 'Jangan lewatkan update berita dan informasi terbaru dari '.$this-
               ?>
               <div class="single-post">
                 <div class="image">
-                  <div style="
-                  height: 80px;
-                  width: 80px;
-                  float: left;
-                  background-image: url('<?=!empty($img)?MY_UPLOADURL.$img[COL_IMGPATH]:MY_IMAGEURL.'no-image.png'?>');
-                  background-size: cover;
-                  background-repeat: no-repeat;
-                  background-position: center;
-                  ">
-                  </div>
+	                  <img class="sidebar-thumb" src="<?=!empty($img)?MY_UPLOADURL.$img[COL_IMGPATH]:MY_IMAGEURL.'no-image.png'?>" alt="<?=$b[COL_POSTTITLE]?>" loading="lazy" decoding="async" />
                 </div>
                 <div class="content">
                   <h5><a href="<?=site_url('site/home/page/'.$b[COL_POSTSLUG])?>"><?=$b[COL_POSTTITLE]?></a></h5>

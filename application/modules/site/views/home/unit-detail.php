@@ -72,7 +72,7 @@ if(!empty($berita)) {
         <div class="col-lg-12">
           <div class="section-title" style="margin-bottom: 30px !important">
             <h4>BERITA TERKINI</h4>
-            <img src="<?=base_url()?>assets/themes/mediplus-lite/img/section-img.png" style="width: 200px">
+            <img src="<?=base_url()?>assets/themes/mediplus-lite/img/section-img.png" style="width: 200px" loading="lazy" decoding="async">
           </div>
         </div>
       </div>
@@ -87,15 +87,7 @@ if(!empty($berita)) {
           <div class="col-lg-4 col-md-6 col-12" style="padding-top: 20px!important">
             <div class="single-news">
               <div class="news-head">
-                <div style="
-                height: 250px;
-                width: 100%;
-                background-image: url('<?=!empty($img)?MY_UPLOADURL.$img[COL_IMGPATH]:MY_IMAGEURL.'no-image.png'?>');
-                background-size: cover;
-                background-repeat: no-repeat;
-                background-position: center;
-                ">
-                </div>
+	                <img class="news-thumb" src="<?=!empty($img)?MY_UPLOADURL.$img[COL_IMGPATH]:MY_IMAGEURL.'no-image.png'?>" alt="<?=$b[COL_POSTTITLE]?>" loading="lazy" decoding="async" />
               </div>
               <div class="news-body">
                 <div class="news-content">

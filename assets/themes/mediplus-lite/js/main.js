@@ -34,7 +34,7 @@ Version:	1.1
 =========================================*/
 (function($) {
     "use strict";
-     $(document).on('ready', function() {
+	     $(function() {
 
         jQuery(window).on('scroll', function() {
 			if ($(this).scrollTop() > 200) {
@@ -323,9 +323,12 @@ Version:	1.1
 	/*====================
 		Preloader JS
 	======================*/
-	$(window).on('load', function() {
-		$('.preloader').addClass('preloader-deactivate');
-	});
+		function deactivatePreloader() {
+			$('.preloader').addClass('preloader-deactivate');
+		}
+		$(deactivatePreloader);
+		$(window).on('load', deactivatePreloader);
+		setTimeout(deactivatePreloader, 1200);
 
 
 })(jQuery);

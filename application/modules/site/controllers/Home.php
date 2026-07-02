@@ -119,6 +119,7 @@ class Home extends MY_Controller {
       $data['title'] = $rcat[COL_POSTCATEGORYNAME];
     }
 
+    $this->frontend_datatables = !empty($rcat[COL_ISDOCUMENTONLY]);
     $data['data'] = $rpost;
     $data['rcat'] = $rcat;
     $this->template->load('frontend-mediplus' , 'home/post', $data);

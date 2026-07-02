@@ -34,6 +34,7 @@ $numStatTotal = $visitorStats['total'];
   <link rel="stylesheet" href="<?=base_url()?>assets/themes/mediplus-lite/css/responsive.css">
 
   <script src="<?=base_url()?>assets/themes/mediplus-lite/js/jquery.min.js"></script>
+  <?php if(!empty($this->frontend_datatables)) { ?>
   <!-- DataTables -->
   <link rel="stylesheet" href="<?= base_url() ?>assets/datatable/media/css/dataTables.bootstrap.min.css">
   <link rel="stylesheet" href="<?=base_url()?>assets/themes/adminlte-new/plugins/datatables-bs4/css/dataTables.bootstrap4.css">
@@ -41,6 +42,7 @@ $numStatTotal = $visitorStats['total'];
   <script type="text/javascript" src="<?=base_url()?>assets/datatable/media/js/jquery.dataTables.min.js?ver=1"></script>
   <script type="text/javascript" src="<?=base_url()?>assets/datatable/media/js/dataTables.bootstrap.min.js"></script>
   <script src="<?=base_url()?>assets/themes/adminlte-new/plugins/datatables-bs4/js/dataTables.bootstrap4.js"></script>
+  <?php } ?>
 
   <style>
   .nowrap {
@@ -54,10 +56,38 @@ $numStatTotal = $visitorStats['total'];
     align-items: center;
     justify-content: center;
   }
-  .btn {
-    color: #fff !important;
-  }
-  @media (min-width: 992px) {
+	  .btn {
+	    color: #fff !important;
+	  }
+	  .news-thumb {
+	    display: block;
+	    width: 100%;
+	    height: 250px;
+	    object-fit: cover;
+	    background: #f1f5f3;
+	  }
+	  .gallery-thumb {
+	    display: block;
+	    width: 300px;
+	    height: 300px;
+	    object-fit: cover;
+	    background: #f1f5f3;
+	  }
+	  .sidebar-thumb {
+	    float: left;
+	    width: 80px;
+	    height: 80px;
+	    margin-right: 20px;
+	    object-fit: cover;
+	    background: #f1f5f3;
+	  }
+	  .lazy-modal-image:not([src]),
+	  .lazy-modal-embed:not([src]) {
+	    display: block;
+	    min-height: 180px;
+	    background: #f1f5f3;
+	  }
+	  @media (min-width: 992px) {
     .header .nav li {
       margin-right: 8px;
     }
@@ -71,16 +101,31 @@ $numStatTotal = $visitorStats['total'];
   </style>
 </head>
 <body>
-  <div class="preloader">
-      <div class="loader">
+	  <div class="preloader">
+	      <div class="loader">
           <div class="loader-outter"></div>
           <div class="loader-inner"></div>
 
           <!--<div class="indicator">
               <i class="far fa-cog fa-2x fa-spin"></i>
           </div>-->
-      </div>
-  </div>
+	      </div>
+	  </div>
+	  <script>
+	  (function() {
+	    function hidePreloader() {
+	      var preloader = document.querySelector('.preloader');
+	      if(preloader) preloader.classList.add('preloader-deactivate');
+	    }
+	    if(document.readyState === 'loading') {
+	      document.addEventListener('DOMContentLoaded', hidePreloader);
+	    } else {
+	      hidePreloader();
+	    }
+	    setTimeout(hidePreloader, 1200);
+	    window.addEventListener('load', hidePreloader);
+	  })();
+	  </script>
   <!--<ul class="pro-features">
     <a class="get-pro" href="#">Get Pro</a>
     <li class="big-title">Pro Version Available on Themeforest</li>
@@ -130,7 +175,7 @@ $numStatTotal = $visitorStats['total'];
               <!-- Start Logo -->
               <div class="logo">
 <!--                <a href="--><?//=site_url()?><!--"><img src="--><?//=MY_IMAGEURL.'logo-header.png'?><!--" alt="#"></a>-->
-                  <a href="<?=site_url()?>"><img src="<?=MY_IMAGEURL.'rsud.png'?>" alt="#"></a>
+	                  <a href="<?=site_url()?>"><img src="<?=MY_IMAGEURL.'rsud.png'?>" alt="#" fetchpriority="high" decoding="async"></a>
               </div>
               <!-- End Logo -->
               <!-- Mobile Nav -->
@@ -203,9 +248,9 @@ $numStatTotal = $visitorStats['total'];
               <h2 class="mb-3"><?=$this->setting_web_name?><br /><?=GetSetting('SETTING_ORG_REGION')?></h2>
               <div class="row mb-3">
                 <div class="col-sm-12">
-                  <img src="<?=MY_IMAGEURL.'logo_toba.png'?>" class="pr-2" style="height: 60px" />&nbsp;
-                  <img src="<?=MY_IMAGEURL.'img-berakhlak.png'?>" class="pr-2" style="height: 40px" />&nbsp;
-                  <img src="<?=MY_IMAGEURL.'img-bangga-melayani-bangsa.png'?>" class="pr-2" style="height: 40px" />
+	                  <img src="<?=MY_IMAGEURL.'logo_toba.png'?>" class="pr-2" style="height: 60px" loading="lazy" decoding="async" />&nbsp;
+	                  <img src="<?=MY_IMAGEURL.'img-berakhlak.png'?>" class="pr-2" style="height: 40px" loading="lazy" decoding="async" />&nbsp;
+	                  <img src="<?=MY_IMAGEURL.'img-bangga-melayani-bangsa.png'?>" class="pr-2" style="height: 40px" loading="lazy" decoding="async" />
                 </div>
               </div>
               <div class="row">
@@ -290,10 +335,17 @@ $numStatTotal = $visitorStats['total'];
   <script src="<?=base_url()?>assets/themes/mediplus-lite/js/waypoints.min.js"></script>
   <script src="<?=base_url()?>assets/themes/mediplus-lite/js/bootstrap.min.js"></script>
   <script src="<?=base_url()?>assets/themes/mediplus-lite/js/main.js"></script>
-  <script>
-  $(document).ready(function() {
-    $('a[href="<?=current_url()?>"]').closest('li').addClass('active');
-  });
-  </script>
+	  <script>
+	  $(document).ready(function() {
+	    $('a[href="<?=current_url()?>"]').closest('li').addClass('active');
+	    $(document).on('show.bs.modal', '.modal', function() {
+	      $('[data-src]', this).each(function() {
+	        if(!this.getAttribute('src')) {
+	          this.setAttribute('src', this.getAttribute('data-src'));
+	        }
+	      });
+	    });
+	  });
+	  </script>
 </body>
 </html>

@@ -11,10 +11,12 @@ $rcarousel = $this->db->where(COL_CONTENTID, 'Carousel')->where('ContentDesc2 is
 <section class="slider">
   <div class="hero-slider">
     <?php
-    if(!empty($rcarousel)) {
-      foreach($rcarousel as $car) {
-        ?>
-        <div class="single-slider" style="background-image:url('<?=MY_UPLOADURL.$car[COL_CONTENTDESC2]?>')">
+	    if(!empty($rcarousel)) {
+	      $sliderIndex = 0;
+	      foreach($rcarousel as $car) {
+	        $sliderBg = MY_UPLOADURL.$car[COL_CONTENTDESC2];
+	        ?>
+	        <div class="single-slider" <?=$sliderIndex===0?'style="background-image:url(\''.$sliderBg.'\')"':'data-bg="'.$sliderBg.'"'?>>
           <div class="container">
             <div class="row">
               <div class="col-lg-7">
@@ -29,12 +31,13 @@ $rcarousel = $this->db->where(COL_CONTENTID, 'Carousel')->where('ContentDesc2 is
               </div>
             </div>
           </div>
-        </div>
-        <?php
-      }
-    } else {
-      ?>
-      <div class="single-slider" style="background-image:url('<?=base_url()?>assets/themes/mediplus-lite/img/slider.png')">
+	        </div>
+	        <?php
+	        $sliderIndex++;
+	      }
+	    } else {
+	      ?>
+	      <div class="single-slider" style="background-image:url('<?=base_url()?>assets/themes/mediplus-lite/img/slider.png')">
         <div class="container">
           <div class="row">
             <div class="col-lg-7">
@@ -50,7 +53,7 @@ $rcarousel = $this->db->where(COL_CONTENTID, 'Carousel')->where('ContentDesc2 is
           </div>
         </div>
       </div>
-      <div class="single-slider" style="background-image:url('<?=base_url()?>assets/themes/mediplus-lite/img/slider2.png')">
+	      <div class="single-slider" data-bg="<?=base_url()?>assets/themes/mediplus-lite/img/slider2.png">
         <div class="container">
           <div class="row">
             <div class="col-lg-7">
@@ -69,9 +72,22 @@ $rcarousel = $this->db->where(COL_CONTENTID, 'Carousel')->where('ContentDesc2 is
       <?php
     }
     ?>
-  </div>
-</section>
-<section class="schedule">
+	  </div>
+	</section>
+	<script>
+	(function() {
+	  function loadDeferredSliderImages() {
+	    var sliders = document.querySelectorAll('.single-slider[data-bg]');
+	    for(var i = 0; i < sliders.length; i++) {
+	      sliders[i].style.backgroundImage = "url('" + sliders[i].getAttribute('data-bg') + "')";
+	      sliders[i].removeAttribute('data-bg');
+	    }
+	  }
+	  setTimeout(loadDeferredSliderImages, 1500);
+	  window.addEventListener('load', loadDeferredSliderImages);
+	})();
+	</script>
+	<section class="schedule">
   <div class="container">
     <div class="schedule-inner">
       <div class="row" style="display: flex !important; align-items: stretch !important">
@@ -132,7 +148,7 @@ $rcarousel = $this->db->where(COL_CONTENTID, 'Carousel')->where('ContentDesc2 is
       <div class="col-lg-12">
         <div class="section-title">
           <h3><?=strtoupper($this->setting_org_name)?></h3>
-          <img src="<?=base_url()?>assets/themes/mediplus-lite/img/section-img.png" alt="#">
+          <img src="<?=base_url()?>assets/themes/mediplus-lite/img/section-img.png" alt="#" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -145,7 +161,7 @@ $rcarousel = $this->db->where(COL_CONTENTID, 'Carousel')->where('ContentDesc2 is
             if(!empty($rhome1[COL_CONTENTDESC2])) {
               ?>
               <p class="text-center">
-                <img src="<?=MY_UPLOADURL.$rhome1[COL_CONTENTDESC2]?>" style="width: 200px; height: auto" />
+                <img src="<?=MY_UPLOADURL.$rhome1[COL_CONTENTDESC2]?>" style="width: 200px; height: auto" loading="lazy" decoding="async" />
               </p>
               <?php
             }
@@ -165,7 +181,7 @@ $rcarousel = $this->db->where(COL_CONTENTID, 'Carousel')->where('ContentDesc2 is
             if(!empty($rhome2[COL_CONTENTDESC2])) {
               ?>
               <p class="text-center">
-                <a href="#" data-toggle="modal" data-target="#modal-struktur"><img src="<?=MY_UPLOADURL.$rhome2[COL_CONTENTDESC2]?>" style="width: 100%; height: auto" /></a>
+                <a href="#" data-toggle="modal" data-target="#modal-struktur"><img src="<?=MY_UPLOADURL.$rhome2[COL_CONTENTDESC2]?>" style="width: 100%; height: auto" loading="lazy" decoding="async" /></a>
               </p>
               <?php
             }
@@ -209,7 +225,7 @@ if(!empty($berita)) {
         <div class="col-lg-12">
           <div class="section-title">
             <h2>BERITA TERKINI</h2>
-            <img src="<?=base_url()?>assets/themes/mediplus-lite/img/section-img.png">
+            <img src="<?=base_url()?>assets/themes/mediplus-lite/img/section-img.png" loading="lazy" decoding="async">
           </div>
         </div>
       </div>
@@ -225,15 +241,7 @@ if(!empty($berita)) {
           <div class="col-lg-4 col-md-6 col-12" style="padding-top: 20px!important">
             <div class="single-news">
               <div class="news-head">
-                <div style="
-                height: 250px;
-                width: 100%;
-                background-image: url('<?=!empty($img)?MY_UPLOADURL.$img[COL_IMGPATH]:MY_IMAGEURL.'no-images.png'?>');
-                background-size: cover;
-                background-repeat: no-repeat;
-                background-position: center;
-                ">
-                </div>
+	                <img class="news-thumb" src="<?=!empty($img)?MY_UPLOADURL.$img[COL_IMGPATH]:MY_IMAGEURL.'no-images.png'?>" alt="<?=$b[COL_POSTTITLE]?>" loading="lazy" decoding="async" />
               </div>
               <div class="news-body">
                 <div class="news-content">
@@ -267,7 +275,7 @@ if(!empty($galeri)) {
         <div class="col-lg-12">
           <div class="section-title">
             <h2>INFOGRAFIS</h2>
-            <img src="<?=base_url()?>assets/themes/mediplus-lite/img/section-img.png">
+            <img src="<?=base_url()?>assets/themes/mediplus-lite/img/section-img.png" loading="lazy" decoding="async">
           </div>
         </div>
       </div>
@@ -284,7 +292,8 @@ if(!empty($galeri)) {
               ->result_array();
               foreach($rfiles as $f) {
                 ?>
-                <div class="single-pf" style="width: 300px; height: 300px; background-image: url(<?=MY_UPLOADURL.$f[COL_IMGPATH]?>); background-size: cover">
+                <div class="single-pf" style="width: 300px; height: 300px">
+                  <img class="gallery-thumb" src="<?=MY_UPLOADURL.$f[COL_IMGPATH]?>" alt="<?=$r[COL_POSTTITLE]?>" loading="lazy" decoding="async" />
                   <a href="<?=site_url('site/ajax/popup-galeri/'.$f[COL_POSTIMAGEID])?>" class="btn btn-popup-galeri">LIHAT</a>
                 </div>
                 <?php
@@ -306,7 +315,7 @@ if(!empty($galeri)) {
       <div class="col-lg-12">
         <div class="section-title">
           <h2>HUBUNGI KAMI</h2>
-          <img src="<?=base_url()?>assets/themes/mediplus-lite/img/section-img.png">
+          <img src="<?=base_url()?>assets/themes/mediplus-lite/img/section-img.png" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -348,7 +357,7 @@ if(!empty($galeri)) {
       </div>
       <div class="col-lg-6 col-md-12 ">
         <div class="appointment-image">
-          <img src="<?=MY_IMAGEURL.'img-contact-us.png'?>" alt="#">
+          <img src="<?=MY_IMAGEURL.'img-contact-us.png'?>" alt="#" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -381,7 +390,7 @@ if(!empty($rhome2)) {
             <button type="button" class="close" data-dismiss="modal">&times;</button>
           </div>
           <div class="modal-body">
-            <img src="<?=MY_UPLOADURL.$rhome2[COL_CONTENTDESC2]?>" style="width: 100%; height: auto" />
+	            <img data-src="<?=MY_UPLOADURL.$rhome2[COL_CONTENTDESC2]?>" class="lazy-modal-image" style="width: 100%; height: auto" loading="lazy" decoding="async" />
           </div>
           <div class="modal-footer">
             <button type="button" class="btn primary" data-dismiss="modal"><i class="far fa-times-circle"></i>&nbsp;TUTUP</button>
@@ -408,11 +417,11 @@ foreach($rprofile1 as $r) {
           <?php
           if($r[COL_CONTENTTYPE]=='IMG') {
             ?>
-            <img src="<?=MY_UPLOADURL.$r[COL_CONTENTDESC2]?>" style="width: 100%; height: auto" />
+	            <img data-src="<?=MY_UPLOADURL.$r[COL_CONTENTDESC2]?>" class="lazy-modal-image" style="width: 100%; height: auto" loading="lazy" decoding="async" />
             <?php
           } else if($r[COL_CONTENTTYPE]=='PDF') {
             ?>
-            <embed src="<?=MY_UPLOADURL.$r[COL_CONTENTDESC2]?>" width="100%" height="480px" type="application/pdf" />
+	            <embed data-src="<?=MY_UPLOADURL.$r[COL_CONTENTDESC2]?>" class="lazy-modal-embed" width="100%" height="480px" type="application/pdf" />
             <?php
           }
           ?>
