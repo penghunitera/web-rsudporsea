@@ -87,7 +87,7 @@ if(!empty($berita)) {
           <div class="col-lg-4 col-md-6 col-12" style="padding-top: 20px!important">
             <div class="single-news">
               <div class="news-head">
-	                <img class="news-thumb" src="<?=!empty($img)?MY_UPLOADURL.$img[COL_IMGPATH]:MY_IMAGEURL.'no-image.png'?>" alt="<?=$b[COL_POSTTITLE]?>" loading="lazy" decoding="async" />
+	                <img class="news-thumb" src="<?=!empty($img)?FrontendImageUrl($img[COL_IMGPATH]):MY_IMAGEURL.'no-image.png'?>" alt="<?=$b[COL_POSTTITLE]?>" loading="lazy" decoding="async" />
               </div>
               <div class="news-body">
                 <div class="news-content">

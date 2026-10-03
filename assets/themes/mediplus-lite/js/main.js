@@ -79,6 +79,7 @@ Version:	1.1
 			Hero Slider JS
 		=================================*/
 		$(".hero-slider").owlCarousel({
+            lazyLoad:true,
 			loop:true,
 			autoplay:true,
 			smartSpeed: 500,
@@ -224,13 +225,13 @@ Version:	1.1
 		/*====================================
 			Nice Select JS
 		======================================*/
-		$('select').niceSelect();
+		if ($.fn.niceSelect) $('select').niceSelect();
 
 		/*=====================================
 			Date Picker JS
 		======================================*/
 		$( function() {
-			$( "#datepicker" ).datepicker();
+			if ($.fn.datepicker) $( "#datepicker" ).datepicker();
 		} );
 
 
@@ -259,7 +260,7 @@ Version:	1.1
 		/*=====================
 			Video Popup JS
 		=======================*/
-		$('.video-popup').magnificPopup({
+		if ($.fn.magnificPopup) $('.video-popup').magnificPopup({
 			type: 'video',
 		});
 
@@ -295,7 +296,7 @@ Version:	1.1
 		/*=======================
 			Stellar JS
 		=========================*/
-		$.stellar({
+		if ($.stellar) $.stellar({
 		  horizontalOffset: 0,
 		  verticalOffset: 0
 		});

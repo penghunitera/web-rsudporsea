@@ -89,7 +89,7 @@ $autoload['drivers'] = array();
 |
 |	$autoload['helper'] = array('url', 'file');
 */
-$autoload['helper'] = array('database','url','form','main','constant');
+$autoload['helper'] = array('database','url','form','main','constant','frontend_image');
 
 /*
 | -------------------------------------------------------------------

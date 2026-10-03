@@ -9,6 +9,36 @@ class Home extends MY_Controller {
     $data['berita'] = $this->mpost->search(9,"",1);
     $data['galeri'] = $this->mpost->search(10,"",2);
     $data['dokumen'] = $this->mpost->search(5,"",3);
+
+    $homepage = array();
+    foreach ($this->db->get(TBL__HOMEPAGE)->result_array() as $row) {
+      $homepage[$row[COL_CONTENTID]][] = $row;
+    }
+    foreach (array('rhome1'=>'TxtWelcome1', 'rhome2'=>'TxtWelcome2') as $key=>$contentId) {
+      $data[$key] = !empty($homepage[$contentId]) ? $homepage[$contentId][0] : array();
+    }
+    foreach (array('rprofile1'=>'TxtPopup1', 'rprofile2'=>'TxtPopup2', 'rprofile3'=>'TxtPopup3', 'rnum'=>'NumProfile') as $key=>$contentId) {
+      $data[$key] = isset($homepage[$contentId]) ? $homepage[$contentId] : array();
+    }
+    $data['rcarousel'] = array();
+    foreach (isset($homepage['Carousel']) ? $homepage['Carousel'] : array() as $row) {
+      $filename = trim((string)$row[COL_CONTENTDESC2]);
+      if ($filename !== '' && FrontendImageSource($filename)) {
+        $row[COL_CONTENTDESC2] = $filename;
+        $data['rcarousel'][] = $row;
+      }
+    }
+    if ($data['rcarousel']) $this->frontend_hero_image = $data['rcarousel'][0][COL_CONTENTDESC2];
+    $this->template->set('frontend_hero_image', $this->frontend_hero_image);
+
+    $data['postImagesByPostId'] = array();
+    $postIds = array();
+    foreach (array_merge($data['berita'], $data['galeri']) as $post) $postIds[] = $post[COL_POSTID];
+    if ($postIds) {
+      foreach ($this->db->where_in(COL_POSTID, array_unique($postIds))->get(TBL__POSTIMAGES)->result_array() as $image) {
+        $data['postImagesByPostId'][$image[COL_POSTID]][] = $image;
+      }
+    }
 		//$this->template->set('title', 'Home');
 		$this->template->load('frontend-mediplus' , 'home/index', $data);
     //$this->load->view('home/index');
@@ -85,7 +115,7 @@ class Home extends MY_Controller {
 
   public function post($cat) {
     $data['title'] = 'Tautan';
-    $start = !empty($_GET['start'])&&$_GET['start']>0?$_GET['start']:0;
+    $start = isset($_GET['start']) ? max(0, (int)$_GET['start']) : 0;
     $rcat = $this->db
     ->where(COL_POSTCATEGORYID, $cat)
     ->get(TBL__POSTCATEGORIES)
@@ -104,15 +134,17 @@ class Home extends MY_Controller {
       $this->db->group_end();
     }
 
-    $q = $this->db
+    $this->db
     ->join(TBL__POSTCATEGORIES,TBL__POSTCATEGORIES.'.'.COL_POSTCATEGORYID." = ".TBL__POSTS.".".COL_POSTCATEGORYID,"inner")
     ->join(TBL__USERINFORMATION,TBL__USERINFORMATION.'.'.COL_USERNAME." = ".TBL__POSTS.".".COL_CREATEDBY,"inner")
     ->where(TBL__POSTS.".".COL_POSTCATEGORYID, $cat)
     ->order_by(TBL__POSTS.".".COL_CREATEDON, 'desc')
-    ->get_compiled_select(TBL__POSTS, TRUE);
+    ->from(TBL__POSTS);
 
-    $data['res'] = $rpost = $this->db->query($q.(!empty($start)?" LIMIT 9 OFFSET $start":""))->result_array();
-    $data['count'] = $this->db->query($q)->num_rows();
+    $data['count'] = $this->db->count_all_results('', FALSE);
+    $q = $this->db->get_compiled_select('', TRUE);
+    $pagination = !empty($rcat[COL_ISDOCUMENTONLY]) ? '' : " LIMIT 9 OFFSET $start";
+    $data['res'] = $rpost = $this->db->query($q.$pagination)->result_array();
     $data['start'] = $start;
 
     if(!empty($rcat)) {
@@ -120,6 +152,7 @@ class Home extends MY_Controller {
     }
 
     $this->frontend_datatables = !empty($rcat[COL_ISDOCUMENTONLY]);
+    $this->template->set('frontend_datatables', $this->frontend_datatables);
     $data['data'] = $rpost;
     $data['rcat'] = $rcat;
     $this->template->load('frontend-mediplus' , 'home/post', $data);

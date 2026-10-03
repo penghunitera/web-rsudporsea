@@ -52,6 +52,7 @@ class Setting extends MY_Controller
         }
         $file = $this->upload->data();
         $filename = $file['file_name'];
+        FrontendImageGenerate($filename);
       }
       $rec = array(
         COL_CONTENTDESC1=>isset($_POST[COL_CONTENTDESC1])?$_POST[COL_CONTENTDESC1]:null,

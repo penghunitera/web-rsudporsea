@@ -13,7 +13,7 @@ $rimg = $this->db
 ->result_array();
 foreach($rimg as $img) {
   if(!empty($img[COL_IMGSHORTCODE])) {
-    $postContent = str_replace($img[COL_IMGSHORTCODE], '<img src="'.MY_UPLOADURL.$img[COL_IMGPATH].'" style="max-width: 100%" loading="lazy" decoding="async" /><p style="margin-top: 10px !important; font-size: 10px; font-style:italic; line-height: 1.5 !important">'.$img[COL_IMGDESC].'</p>', $postContent);
+    $postContent = str_replace($img[COL_IMGSHORTCODE], '<img src="'.FrontendImageUrl($img[COL_IMGPATH], 1600).'" style="max-width: 100%" loading="lazy" decoding="async" /><p style="margin-top: 10px !important; font-size: 10px; font-style:italic; line-height: 1.5 !important">'.$img[COL_IMGDESC].'</p>', $postContent);
   }
 }
 
@@ -48,7 +48,7 @@ $txtShareWA = 'Jangan lewatkan update berita dan informasi terbaru dari '.$this-
 	                            data-title="<?=$data[COL_POSTTITLE]?>"
 	                            data-gallery="gallery"
 	                            style="display: block; width: 100%; cursor: pointer;">
-	                              <img class="news-thumb" src="<?=MY_UPLOADURL.$f[COL_IMGPATH]?>" alt="<?=$data[COL_POSTTITLE]?>" loading="lazy" decoding="async" style="min-height: 300px" />
+	                              <img class="news-thumb" src="<?=FrontendImageUrl($f[COL_IMGPATH], 1600)?>" alt="<?=$data[COL_POSTTITLE]?>" loading="lazy" decoding="async" style="min-height: 300px" />
 	                            </a>
                           </div>
                           <?php
@@ -74,7 +74,7 @@ $txtShareWA = 'Jangan lewatkan update berita dan informasi terbaru dari '.$this-
 	                        data-title="<?=$data[COL_POSTTITLE]?>"
 	                        data-gallery="gallery"
 	                        style="display: block; width: 100%; cursor: pointer;">
-	                          <img class="news-thumb" src="<?=MY_UPLOADURL.$rheader[0][COL_IMGPATH]?>" alt="<?=$data[COL_POSTTITLE]?>" loading="eager" fetchpriority="high" decoding="async" style="min-height: 300px" />
+	                          <img class="news-thumb" src="<?=FrontendImageUrl($rheader[0][COL_IMGPATH], 1600)?>" alt="<?=$data[COL_POSTTITLE]?>" loading="eager" fetchpriority="high" decoding="async" style="min-height: 300px" />
 	                        </a>
                       </div>
                     </div>
@@ -148,7 +148,7 @@ $txtShareWA = 'Jangan lewatkan update berita dan informasi terbaru dari '.$this-
               ?>
               <div class="single-post">
                 <div class="image">
-	                  <img class="sidebar-thumb" src="<?=!empty($img)?MY_UPLOADURL.$img[COL_IMGPATH]:MY_IMAGEURL.'no-image.png'?>" alt="<?=$b[COL_POSTTITLE]?>" loading="lazy" decoding="async" />
+	                  <img class="sidebar-thumb" src="<?=!empty($img)?FrontendImageUrl($img[COL_IMGPATH]):MY_IMAGEURL.'no-image.png'?>" alt="<?=$b[COL_POSTTITLE]?>" loading="lazy" decoding="async" />
                 </div>
                 <div class="content">
                   <h5><a href="<?=site_url('site/home/page/'.$b[COL_POSTSLUG])?>"><?=$b[COL_POSTTITLE]?></a></h5>

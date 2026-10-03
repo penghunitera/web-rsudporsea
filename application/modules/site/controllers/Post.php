@@ -96,6 +96,7 @@ class Post extends MY_Controller {
 
             $this->upload->do_upload('file');
             $upl = $this->upload->data();
+            if (!empty($upl['file_name'])) FrontendImageGenerate($upl['file_name']);
 
             if(!empty($arrPostImages[$i])) {
               $img = $arrPostImages[$i];
@@ -251,6 +252,7 @@ class Post extends MY_Controller {
 
                 $this->upload->do_upload('file');
                 $upl = $this->upload->data();
+                if (!empty($upl['file_name'])) FrontendImageGenerate($upl['file_name']);
 
                 if(!empty($arrPostImages[($i+count($arrPostImagesExist))])) {
                   $img = $arrPostImages[($i+count($arrPostImagesExist))];

@@ -61,7 +61,7 @@
                   <div class="col-lg-4 col-md-6 col-12" style="padding-top: 20px!important">
                     <div class="single-news">
                       <div class="news-head">
-	                        <img class="news-thumb" src="<?=!empty($img)?MY_UPLOADURL.$img[COL_IMGPATH]:MY_IMAGEURL.'no-image.png'?>" alt="<?=$r[COL_POSTTITLE]?>" loading="lazy" decoding="async" />
+	                        <img class="news-thumb" src="<?=!empty($img)?FrontendImageUrl($img[COL_IMGPATH]):MY_IMAGEURL.'no-image.png'?>" alt="<?=$r[COL_POSTTITLE]?>" loading="lazy" decoding="async" />
                       </div>
                       <div class="news-body">
                         <div class="news-content">
@@ -96,7 +96,7 @@
                       <?php
                     }
 
-                    if($start+9>$count) {
+                    if($start+9>=$count) {
                       ?>
                       <button type="submit" class="btn" style="background: #E71414 !important" disabled>
                         SELANJUTNYA <i class="far fa-chevron-right"></i>
@@ -148,7 +148,7 @@ $(document).ready(function() {
       ->result_array();
       $htmlFile = '<ul>';
       foreach($rfiles as $f) {
-        $fsize = filesize(MY_UPLOADPATH.$f[COL_IMGPATH]);
+        $fsize = is_file(MY_UPLOADPATH.$f[COL_IMGPATH]) ? filesize(MY_UPLOADPATH.$f[COL_IMGPATH]) : 0;
 
         $htmlFile .='<li style="margin-bottom: 5px !important"><a href="'.MY_UPLOADURL.$f[COL_IMGPATH].'" target="_blank" style="font-size: 12px; color: #E71414; text-transform: none"><i class="far fa-download"></i>&nbsp;DOWNLOAD&nbsp;('.strtoupper(human_filesize($fsize, 0)).')</a></li>';
       }

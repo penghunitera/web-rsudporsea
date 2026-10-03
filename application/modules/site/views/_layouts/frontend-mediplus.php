@@ -15,26 +15,24 @@ $numStatTotal = $visitorStats['total'];
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
   <title><?=!empty($title)?$title.' - '.$this->setting_web_name:$this->setting_web_name?></title>
+  <?php if (!empty($frontend_hero_image)) { ?>
+  <link rel="preload" as="image" href="<?=html_escape(FrontendImageUrl($frontend_hero_image, 1600))?>" <?=FrontendImageSrcset($frontend_hero_image)?'imagesrcset="'.html_escape(FrontendImageSrcset($frontend_hero_image)).'" imagesizes="100vw"':''?> fetchpriority="high">
+  <?php } ?>
   <link rel="icon" type="image/png" href="<?=MY_IMAGEURL.$this->setting_web_logo?>" />
 
   <!--<link rel="icon" href="<?=base_url()?>assets/themes/mediplus-lite/img/favicon.png">-->
   <!--<link href="https://fonts.googleapis.com/css?family=Poppins:200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i&display=swap" rel="stylesheet">-->
-  <link rel="stylesheet" href="<?=base_url()?>assets/themes/mediplus-lite/style-font.css">
-  <link rel="stylesheet" href="<?=base_url()?>assets/themes/mediplus-lite/css/bootstrap.min.css">
+  <link rel="stylesheet" href="<?=FrontendAssetUrl('assets/themes/mediplus-lite/frontend.bundle.css')?>">
+  <?php if (strpos($content, '<select') !== false) { ?>
   <link rel="stylesheet" href="<?=base_url()?>assets/themes/mediplus-lite/css/nice-select.css">
-  <link rel="stylesheet" href="<?=base_url()?>assets/fonts/fontawesome-pro/web/css/all.min.css" />
-  <!--<link rel="stylesheet" href="<?=base_url()?>assets/themes/mediplus-lite/css/icofont.css">-->
-  <link rel="stylesheet" href="<?=base_url()?>assets/themes/mediplus-lite/css/slicknav.min.css">
-  <link rel="stylesheet" href="<?=base_url()?>assets/themes/mediplus-lite/css/owl-carousel.css">
+  <?php } if (strpos($content, 'id="datepicker"') !== false) { ?>
   <link rel="stylesheet" href="<?=base_url()?>assets/themes/mediplus-lite/css/datepicker.css">
-  <link rel="stylesheet" href="<?=base_url()?>assets/themes/mediplus-lite/css/animate.min.css">
+  <?php } if (strpos($content, 'video-popup') !== false) { ?>
   <link rel="stylesheet" href="<?=base_url()?>assets/themes/mediplus-lite/css/magnific-popup.css">
-  <link rel="stylesheet" href="<?=base_url()?>assets/themes/mediplus-lite/css/normalize.css">
-  <link rel="stylesheet" href="<?=base_url()?>assets/themes/mediplus-lite/style.css">
-  <link rel="stylesheet" href="<?=base_url()?>assets/themes/mediplus-lite/css/responsive.css">
+  <?php } ?>
 
   <script src="<?=base_url()?>assets/themes/mediplus-lite/js/jquery.min.js"></script>
-  <?php if(!empty($this->frontend_datatables)) { ?>
+  <?php if(!empty($frontend_datatables)) { ?>
   <!-- DataTables -->
   <link rel="stylesheet" href="<?= base_url() ?>assets/datatable/media/css/dataTables.bootstrap.min.css">
   <link rel="stylesheet" href="<?=base_url()?>assets/themes/adminlte-new/plugins/datatables-bs4/css/dataTables.bootstrap4.css">
@@ -48,6 +46,25 @@ $numStatTotal = $visitorStats['total'];
   .nowrap {
     white-space: nowrap;
   }
+  .slider .single-slider { position: relative; }
+  .slider .single-slider > .hero-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+  .slider .single-slider > .container { position: relative; z-index: 1; }
+  .owl-item.active .single-slider h1,
+  .owl-item.active .single-slider p,
+  .owl-item.active .single-slider .button {
+    animation-delay: 0s;
+    animation-duration: 0.25s;
+  }
+  .galeri-slider:not(.owl-loaded) { display: block; min-height: 300px; }
+  .galeri-slider:not(.owl-loaded) > .single-pf { display: none; }
   td.dt-body-right {
     text-align: right !important;
   }
@@ -315,26 +332,15 @@ $numStatTotal = $visitorStats['total'];
     </div>
     <!--/ End Copyright -->
   </footer>
-  <script src="<?=base_url()?>assets/themes/mediplus-lite/js/jquery-migrate-3.0.0.js"></script>
-  <script src="<?=base_url()?>assets/themes/mediplus-lite/js/jquery-ui.min.js"></script>
-  <script src="<?=base_url()?>assets/themes/mediplus-lite/js/easing.js"></script>
-  <script src="<?=base_url()?>assets/themes/mediplus-lite/js/colors.js"></script>
-  <script src="<?=base_url()?>assets/themes/mediplus-lite/js/popper.min.js"></script>
-  <script src="<?=base_url()?>assets/themes/mediplus-lite/js/bootstrap-datepicker.js"></script>
-  <script src="<?=base_url()?>assets/themes/mediplus-lite/js/jquery.nav.js"></script>
-  <script src="<?=base_url()?>assets/themes/mediplus-lite/js/slicknav.min.js"></script>
-  <script src="<?=base_url()?>assets/themes/mediplus-lite/js/jquery.scrollUp.min.js"></script>
-  <script src="<?=base_url()?>assets/themes/mediplus-lite/js/niceselect.js"></script>
-  <script src="<?=base_url()?>assets/themes/mediplus-lite/js/tilt.jquery.min.js"></script>
-  <script src="<?=base_url()?>assets/themes/mediplus-lite/js/owl-carousel.js"></script>
-  <script src="<?=base_url()?>assets/themes/mediplus-lite/js/jquery.counterup.min.js"></script>
-  <script src="<?=base_url()?>assets/themes/mediplus-lite/js/steller.js"></script>
-  <script src="<?=base_url()?>assets/themes/mediplus-lite/js/wow.min.js"></script>
-  <script src="<?=base_url()?>assets/themes/mediplus-lite/js/jquery.magnific-popup.min.js"></script>
-  <!--<script src="http://cdnjs.cloudflare.com/ajax/libs/waypoints/2.0.3/waypoints.min.js"></script>-->
-  <script src="<?=base_url()?>assets/themes/mediplus-lite/js/waypoints.min.js"></script>
-  <script src="<?=base_url()?>assets/themes/mediplus-lite/js/bootstrap.min.js"></script>
-  <script src="<?=base_url()?>assets/themes/mediplus-lite/js/main.js"></script>
+  <script defer src="<?=FrontendAssetUrl('assets/themes/mediplus-lite/frontend.bundle.js')?>"></script>
+  <?php if (strpos($content, '<select') !== false) { ?>
+  <script defer src="<?=base_url()?>assets/themes/mediplus-lite/js/niceselect.js"></script>
+  <?php } if (strpos($content, 'id="datepicker"') !== false) { ?>
+  <script defer src="<?=base_url()?>assets/themes/mediplus-lite/js/bootstrap-datepicker.js"></script>
+  <?php } if (strpos($content, 'video-popup') !== false) { ?>
+  <script defer src="<?=base_url()?>assets/themes/mediplus-lite/js/jquery.magnific-popup.min.js"></script>
+  <?php } ?>
+  <script defer src="<?=FrontendAssetUrl('assets/themes/mediplus-lite/js/main.js')?>"></script>
 	  <script>
 	  $(document).ready(function() {
 	    $('a[href="<?=current_url()?>"]').closest('li').addClass('active');

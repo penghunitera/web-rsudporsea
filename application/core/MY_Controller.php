@@ -20,6 +20,7 @@ class MY_Controller extends CI_Controller{
     public $setting_web_version;
     public $backend_minimal_assets = false;
     public $frontend_datatables = false;
+    public $frontend_hero_image = '';
 
     function __construct(){
         parent::__construct();

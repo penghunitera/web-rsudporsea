@@ -1,22 +1,13 @@
-<?php
-$rhome1 = $this->db->where(COL_CONTENTID, 'TxtWelcome1')->get(TBL__HOMEPAGE)->row_array();
-$rhome2 = $this->db->where(COL_CONTENTID, 'TxtWelcome2')->get(TBL__HOMEPAGE)->row_array();
-$rprofile1 = $this->db->where(COL_CONTENTID, 'TxtPopup1')->get(TBL__HOMEPAGE)->result_array();
-$rprofile2 = $this->db->where(COL_CONTENTID, 'TxtPopup2')->get(TBL__HOMEPAGE)->result_array();
-$rprofile3 = $this->db->where(COL_CONTENTID, 'TxtPopup3')->get(TBL__HOMEPAGE)->result_array();
-$rslider = $this->db->where(COL_CONTENTID, 'Carousel')->get(TBL__HOMEPAGE)->result_array();
-$rnum = $this->db->where(COL_CONTENTID, 'NumProfile')->get(TBL__HOMEPAGE)->result_array();
-$rcarousel = $this->db->where(COL_CONTENTID, 'Carousel')->where('ContentDesc2 is not null')->get(TBL__HOMEPAGE)->result_array();
-?>
 <section class="slider">
   <div class="hero-slider">
     <?php
 	    if(!empty($rcarousel)) {
 	      $sliderIndex = 0;
 	      foreach($rcarousel as $car) {
-	        $sliderBg = MY_UPLOADURL.$car[COL_CONTENTDESC2];
+	        $sliderBg = FrontendImageUrl($car[COL_CONTENTDESC2], 1600);
 	        ?>
-	        <div class="single-slider" <?=$sliderIndex===0?'style="background-image:url(\''.$sliderBg.'\')"':'data-bg="'.$sliderBg.'"'?>>
+	        <div class="single-slider">
+          <img class="hero-image<?=$sliderIndex===0?'':' owl-lazy'?>" <?=$sliderIndex===0?'src':'data-src'?>="<?=html_escape($sliderBg)?>" <?=FrontendImageSrcset($car[COL_CONTENTDESC2])?($sliderIndex===0?'srcset':'data-srcset').'="'.html_escape(FrontendImageSrcset($car[COL_CONTENTDESC2])).'" sizes="100vw"':''?> alt="" width="1600" height="1067" decoding="async" <?=$sliderIndex===0?'fetchpriority="high" loading="eager"':''?> />
           <div class="container">
             <div class="row">
               <div class="col-lg-7">
@@ -53,7 +44,7 @@ $rcarousel = $this->db->where(COL_CONTENTID, 'Carousel')->where('ContentDesc2 is
           </div>
         </div>
       </div>
-	      <div class="single-slider" data-bg="<?=base_url()?>assets/themes/mediplus-lite/img/slider2.png">
+	      <div class="single-slider" style="background-image:url('<?=base_url()?>assets/themes/mediplus-lite/img/slider2.png')">
         <div class="container">
           <div class="row">
             <div class="col-lg-7">
@@ -74,19 +65,6 @@ $rcarousel = $this->db->where(COL_CONTENTID, 'Carousel')->where('ContentDesc2 is
     ?>
 	  </div>
 	</section>
-	<script>
-	(function() {
-	  function loadDeferredSliderImages() {
-	    var sliders = document.querySelectorAll('.single-slider[data-bg]');
-	    for(var i = 0; i < sliders.length; i++) {
-	      sliders[i].style.backgroundImage = "url('" + sliders[i].getAttribute('data-bg') + "')";
-	      sliders[i].removeAttribute('data-bg');
-	    }
-	  }
-	  setTimeout(loadDeferredSliderImages, 1500);
-	  window.addEventListener('load', loadDeferredSliderImages);
-	})();
-	</script>
 	<section class="schedule">
   <div class="container">
     <div class="schedule-inner">
@@ -137,7 +115,7 @@ $rcarousel = $this->db->where(COL_CONTENTID, 'Carousel')->where('ContentDesc2 is
             </div>
           </div>
         </div>
-        
+
       </div>
     </div>
   </div>
@@ -161,7 +139,7 @@ $rcarousel = $this->db->where(COL_CONTENTID, 'Carousel')->where('ContentDesc2 is
             if(!empty($rhome1[COL_CONTENTDESC2])) {
               ?>
               <p class="text-center">
-                <img src="<?=MY_UPLOADURL.$rhome1[COL_CONTENTDESC2]?>" style="width: 200px; height: auto" loading="lazy" decoding="async" />
+                <img src="<?=FrontendImageUrl($rhome1[COL_CONTENTDESC2])?>" style="width: 200px; height: auto" loading="lazy" decoding="async" />
               </p>
               <?php
             }
@@ -181,7 +159,7 @@ $rcarousel = $this->db->where(COL_CONTENTID, 'Carousel')->where('ContentDesc2 is
             if(!empty($rhome2[COL_CONTENTDESC2])) {
               ?>
               <p class="text-center">
-                <a href="#" data-toggle="modal" data-target="#modal-struktur"><img src="<?=MY_UPLOADURL.$rhome2[COL_CONTENTDESC2]?>" style="width: 100%; height: auto" loading="lazy" decoding="async" /></a>
+                <a href="#" data-toggle="modal" data-target="#modal-struktur"><img src="<?=FrontendImageUrl($rhome2[COL_CONTENTDESC2], 1600)?>" style="width: 100%; height: auto" loading="lazy" decoding="async" /></a>
               </p>
               <?php
             }
@@ -235,13 +213,16 @@ if(!empty($berita)) {
         foreach($berita as $b) {
           $n++;
           $strippedcontent = strip_tags($b[COL_POSTCONTENT]);
-          $img = $this->db->where(COL_ISTHUMBNAIL,1)->where(COL_POSTID, $b[COL_POSTID])->get(TBL__POSTIMAGES)->row_array();
+          $img = array();
+          foreach (isset($postImagesByPostId[$b[COL_POSTID]]) ? $postImagesByPostId[$b[COL_POSTID]] : array() as $candidate) {
+            if ($candidate[COL_ISTHUMBNAIL]) { $img = $candidate; break; }
+          }
 		//var_dump($img);die;
 	?>
           <div class="col-lg-4 col-md-6 col-12" style="padding-top: 20px!important">
             <div class="single-news">
               <div class="news-head">
-	                <img class="news-thumb" src="<?=!empty($img)?MY_UPLOADURL.$img[COL_IMGPATH]:MY_IMAGEURL.'no-images.png'?>" alt="<?=$b[COL_POSTTITLE]?>" loading="lazy" decoding="async" />
+	                <img class="news-thumb" src="<?=!empty($img)?FrontendImageUrl($img[COL_IMGPATH]):MY_IMAGEURL.'no-images.png'?>" alt="<?=$b[COL_POSTTITLE]?>" width="600" height="400" loading="lazy" decoding="async" />
               </div>
               <div class="news-body">
                 <div class="news-content">
@@ -286,14 +267,11 @@ if(!empty($galeri)) {
           <div id="owl-pegawai" class="owl-carousel galeri-slider">
             <?php
             foreach($galeri as $r) {
-              $rfiles = $this->db
-              ->where(COL_POSTID, $r[COL_POSTID])
-              ->get(TBL__POSTIMAGES)
-              ->result_array();
+              $rfiles = isset($postImagesByPostId[$r[COL_POSTID]]) ? $postImagesByPostId[$r[COL_POSTID]] : array();
               foreach($rfiles as $f) {
                 ?>
                 <div class="single-pf" style="width: 300px; height: 300px">
-                  <img class="gallery-thumb" src="<?=MY_UPLOADURL.$f[COL_IMGPATH]?>" alt="<?=$r[COL_POSTTITLE]?>" loading="lazy" decoding="async" />
+                  <img class="gallery-thumb owl-lazy" data-src="<?=FrontendImageUrl($f[COL_IMGPATH])?>" alt="<?=$r[COL_POSTTITLE]?>" width="300" height="300" decoding="async" />
                   <a href="<?=site_url('site/ajax/popup-galeri/'.$f[COL_POSTIMAGEID])?>" class="btn btn-popup-galeri">LIHAT</a>
                 </div>
                 <?php
@@ -505,44 +483,59 @@ $(document).ready(function() {
     $('.modal-body', $(this)).html('<p class="p-2">MEMUAT...</p>');
   });
   var owlGaleri = $('.galeri-slider');
-  owlGaleri.owlCarousel({
-    autoplay:true,
-    autoplayTimeout:4000,
-    margin:15,
-    smartSpeed:300,
-    autoplayHoverPause:true,
-    loop:true,
-    nav:true,
-    dots:false,
-    responsive:{
-      300: {
-        items:1,
+  function initializeGallery() {
+    if (owlGaleri.hasClass('owl-loaded')) return;
+    owlGaleri.owlCarousel({
+      lazyLoad:true,
+      autoplay:true,
+      autoplayTimeout:4000,
+      margin:15,
+      smartSpeed:300,
+      autoplayHoverPause:true,
+      loop:true,
+      nav:true,
+      dots:false,
+      responsive:{
+        300: {
+          items:1,
+        },
+        480: {
+          items:2,
+        },
+        768: {
+          items:2,
+        },
+        1170: {
+          items:4,
+        },
       },
-      480: {
-        items:2,
-      },
-      768: {
-        items:2,
-      },
-      1170: {
-        items:4,
-      },
-    },
-    onInitialized: function(){
-      $('.btn-popup-galeri', owlGaleri).click(function(){
-        var mod = $('#modal-galeri').modal('show');
-        var href = $(this).attr('href');
+      onInitialized: function(){
+        $('.btn-popup-galeri', owlGaleri).click(function(){
+          var mod = $('#modal-galeri').modal('show');
+          var href = $(this).attr('href');
 
-        $.ajax({
-          url: href
-        }).done(function(data) {
-          var dat = JSON.parse(data);
-          $('.modal-body', mod).html(dat.body);
-          $('.modal-title', mod).html(dat.title);
+          $.ajax({
+            url: href
+          }).done(function(data) {
+            var dat = JSON.parse(data);
+            $('.modal-body', mod).html(dat.body);
+            $('.modal-title', mod).html(dat.title);
+          });
+          return false;
         });
-        return false;
-      });
-    }
-  });
+      }
+    });
+  }
+  if (owlGaleri.length && 'IntersectionObserver' in window) {
+    var galleryObserver = new IntersectionObserver(function(entries) {
+      if (entries[0].isIntersecting) {
+        initializeGallery();
+        galleryObserver.disconnect();
+      }
+    }, {rootMargin:'300px'});
+    galleryObserver.observe(owlGaleri[0]);
+  } else if (owlGaleri.length) {
+    initializeGallery();
+  }
 });
 </script>
